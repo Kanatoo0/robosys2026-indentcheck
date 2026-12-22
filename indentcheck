@@ -15,11 +15,13 @@ def check_indent(source):
         indent = line[:len(line) - len(line.lstrip())]
 
         if "\t" in indent:
-            print(f"{line_num}行目: タブによるインデントがあります")
+            print(line_num)
+            print(f"{line_num}行目: タブによるインデントがあります", file=sys.stderr)
             error = True
 
         elif len(indent) % 4 != 0:
-            print(f"{line_num}行目: インデントが4の倍数ではありません")
+            print(line_num)
+            print(f"{line_num}行目: インデントが4の倍数ではありません", file=sys.stderr)
             error = True
 
     return error
