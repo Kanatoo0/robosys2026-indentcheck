@@ -1,0 +1,38 @@
+#!/usr/bin/python3
+# SPDX-FileCopyrightText: 2026 Kanato Aketagawa
+# SPDX-License-Identifier: BSD-3-Clause
+
+import sys
+
+
+def check_indent(source):
+    error = False
+
+    for line_num, line in enumerate(source.splitlines(), start=1):
+        if not line.strip():
+            continue
+
+        indent = line[:len(line) - len(line.lstrip())]
+
+        if "\t" in indent:
+            print(f"{line_num}行目: タブによるインデントがあります")
+            error = True
+
+        elif len(indent) % 4 != 0:
+            print(f"{line_num}行目: インデントが4の倍数ではありません")
+            error = True
+
+    return error
+
+
+def main():
+    source = sys.stdin.read()
+
+    if check_indent(source):
+        sys.exit(1)
+
+    sys.exit(0)
+
+
+if __name__ == "__main__":
+    main()
